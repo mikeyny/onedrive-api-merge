@@ -1,0 +1,5 @@
+onedrive_token.json
+report.pdf
+venv/
+__pycache__/
+.env
