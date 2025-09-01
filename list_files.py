@@ -48,4 +48,4 @@ if __name__ == '__main__':
     
     if access_token:
         print("\nListing root folder contents:")
-        list_folder_contents(access_token, "reports")  # List root
+        list_folder_contents(access_token, "")  # List root
