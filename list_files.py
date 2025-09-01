@@ -9,7 +9,7 @@ def list_folder_contents(access_token, folder_path=""):
     try:
         endpoint = f"https://graph.microsoft.com/v1.0/me/drive/root/children"
         if folder_path:
-            endpoint = f"https://graph.microsoft.com/v1.0/me/drive/items/{folder_path}/children"
+            endpoint = f"https://graph.microsoft.com/v1.0/me/drive/root:/{folder_path}:/children"
         
         headers = {
             'Authorization': f'Bearer {access_token}',
@@ -33,9 +33,9 @@ def list_folder_contents(access_token, folder_path=""):
             
             for entry in entries:
                 if 'folder' in entry:
-                    print(f"- Folder: {entry['name']} (ID: {entry['id']})")
+                      print(f"- Folder: {entry['name']} (ID: {entry['id']}, Last Modified: {entry['lastModifiedDateTime']})")
                 else:
-                    print(f"- File: {entry['name']} (ID: {entry['id']})")
+                      print(f"- Folder: {entry['name']} (ID: {entry['id']}, Last Modified: {entry['lastModifiedDateTime']})")
                     
         else:
             print(f"API error listing folder '{folder_path}': {response.status_code} - {response.text}")
@@ -48,4 +48,4 @@ if __name__ == '__main__':
     
     if access_token:
         print("\nListing root folder contents:")
-        list_folder_contents(access_token, "")  # List root
+        list_folder_contents(access_token, "reports")  # List root
