@@ -35,7 +35,7 @@ def list_folder_contents(access_token, folder_path=""):
                 if 'folder' in entry:
                       print(f"- Folder: {entry['name']} (ID: {entry['id']}, Last Modified: {entry['lastModifiedDateTime']})")
                 else:
-                      print(f"- Folder: {entry['name']} (ID: {entry['id']}, Last Modified: {entry['lastModifiedDateTime']})")
+                      print(f"- File: {entry['name']} (ID: {entry['id']}, Last Modified: {entry['lastModifiedDateTime']})")
                     
         else:
             print(f"API error listing folder '{folder_path}': {response.status_code} - {response.text}")
